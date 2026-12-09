@@ -1,128 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-101862602-1', 'auto');
-  ga('send', 'pageview');
-
-
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>Personal Website</title>
-  <meta name="Description" content="How I created this personal website.">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link href="../styles/styles.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creating This Website | Matthew van Bommel</title>
+  <meta name="description" content="Matthew van Bommel’s write-up on building his original personal website, covering Bootstrap, responsive design, and browser testing.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/projects/personal_website.html">
+  <link rel="preload" href="/fonts/lora-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
-<body class="below-navbar">
-<!-- jQuery CDN -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-<!-- jQuery local fallback -->
-<script>window.jQuery || document.write('<script src="../jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-<!-- Bootstrap JS CDN -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-<!-- Bootstrap JS local fallback -->
-<script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="../bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-<!-- Bootstrap CSS local fallback -->
-<div id="bootstrapCssTest" class="hidden"></div>
-<script>
-  $(function() {
-    if ($('#bootstrapCssTest').is(':visible')) {
-      $("head").prepend('<link rel="stylesheet" href="../bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-    }
-  });
-</script>
-
-<!--Navbar-->
-<nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-  <!--Home Button-->
-  <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-  <!--Hamburger Menu-->
-  <button type-"button" aria-label="Navbar Toggle" class="navbar-toggler" data-target="#myNavbar" data-toggle="collapse"
-  type="button">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  
-  <div class="dropdown dropdown-center navbar-center">
-    <a aria-expanded="false" aria-haspopup="true" class="btn btn-sm dropdown-toggle" data-toggle="dropdown"
-       href="#" id="dropdown-menu-link"
-       role="button">
-      More
-    </a>
-    <div aria-labelledby="dropdown-menu-link"
-         class="dropdown-menu navbar-center dropdown-menu-center">
-      <a class="dropdown-item" href="/">Home</a>
-      <a class="dropdown-item" href="/projects.html">Projects</a>
-      <!--<a class="dropdown-item" href="/#posts">Posts</a>-->
-      <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
     </div>
-  </div>
-  
-  <div class="collapse navbar-collapse" id="myNavbar">
-    <!--Navbar Buttons-->
-    <ul class="nav navbar-nav ml-auto">
-      <li class='ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-        <img alt="github" class="navbar-button" src="../images/GitHub-Mark-Light-64px.png">
-      </a></li>
-      <li class='ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-        <img alt="twitter" class="navbar-button" src="../images/Twitter_Logo_WhiteOnImage.png">
-      </a></li>
-      <li class='ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-        <img alt="linkedin" class="navbar-button" src="../images/In-White-54px-R.png">
-      </a></li>
-    </ul>
-  </div>
-</nav>
-
-
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-2">
-      <div class="row">
-        <nav class="col-md-2 hide-on-narrow-screen sidebar">
-          <div class="sidebar-sticky">
-            <ul class="nav flex-column">
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#introduction">Introduction</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#bootstrap">Bootstrap</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#design">Design</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#lessons">Lessons</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#conclusion">Conclusion</a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </div>
-    
-    <div class="col-md-9">
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <article class="site-article">
       <h1>Creating This Website</h1>
-      <p>
-        <em>Posted: April 14, 2019 (Edited: April 21, 2019)</em>
+      <p class="article-date">
+        <em>Published: April 14, 2019 (Updated: April 21, 2019)</em>
       </p>
-      
-      
+      <details class="article-index"><summary>On this page</summary><ul><li><a href="#introduction">Introduction</a></li><li><a href="#bootstrap">Bootstrap</a></li><li><a href="#design">Design</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#conclusion">Conclusion</a></li></ul></details>
       <h2 class="linked-header" id="introduction">Introduction</h2>
       <p>
-        I have had a personal website since 2016 when I realized that not only was <a
-          href="https://www.matthewvanbommel.com/">matthewvanbommel.com</a> still
+        I have had a personal website since 2016 when I realized that not only was <a href="https://www.matthewvanbommel.com/">matthewvanbommel.com</a> still
         available,
         but I could own it for just $10 a year! Combined with the realization that I could host the
         site on <a href="https://pages.github.com/">GitHub
@@ -141,21 +55,16 @@
         <li>Learn about HTML, CSS, and web design, and improve my skills in those domains</li>
         <li>Create a functioning website (and hopefully make it look decent)</li>
       </ol>
-      
       <p>
-        The code used for this site is available on <a
-          href="https://github.com/mvanbommel/mvanbommel.github.io">GitHub</a>.
+        The code used for this site is available on <a href="https://github.com/mvanbommel/mvanbommel.github.io">GitHub</a>.
       </p>
-      
       <h2 class="linked-header" id="bootstrap">Bootstrap</h2>
       <p>
-        One of the first decisions I made is that I would be using the <a
-          href="https://getbootstrap.com/">Bootstrap</a> framework. Bootstrap was originally
+        One of the first decisions I made is that I would be using the <a href="https://getbootstrap.com/">Bootstrap</a> framework. Bootstrap was originally
         created at Twitter and is now one of the most popular front-end frameworks, while being
         completely open source. Bootstrap emphasizes responsive web
         design, allowing websites to look good across a variety of screen sizes and devices: a near
-        necessity in today's digital age. Having created <a
-          href="https://shiny.rstudio.com/">Shiny</a>
+        necessity in today's digital age. Having created <a href="https://shiny.rstudio.com/">Shiny</a>
         apps, I was also a little familiar with the basic concepts of Bootstrap,
         specifically the grid system that underlies the basic design structure. Getting up and
         running with Bootstrap was pretty straightforward using this
@@ -170,11 +79,9 @@
         design to different devices - certainly incredibly simple
         compared to the alternative of building everything from scratch myself. However I did have
         one major Bootstrap related headache during this process.
-        The official Bootstrap website has some great <a
-          href="https://getbootstrap.com/docs/4.3/examples/">examples</a> of some of the different
+        The official Bootstrap website has some great <a href="https://getbootstrap.com/docs/4.3/examples/">examples</a> of some of the different
         features
-        and styles you can implement. As such, I was using the <a
-          href="https://getbootstrap.com/docs/4.3/examples/dashboard/">dashboard</a> example to
+        and styles you can implement. As such, I was using the <a href="https://getbootstrap.com/docs/4.3/examples/dashboard/">dashboard</a> example to
         figure out how to add the sidebar (not displayed on mobile) and though I appeared to
         completely mirror the code, it
         looked different on my site than it did in the example. After a lot of search and much
@@ -188,17 +95,14 @@
         my references to v4, only to have my site look completely different than it did in v3.
         Despite my defeated feeling and my decision to give up for the
         night, bringing the site back to its previous glory proved a fairly simple task thanks to
-        Bootstrap's excellent <a
-          href="https://getbootstrap.com/docs/4.0/migration/">migration documentation</a>. Aside
+        Bootstrap's excellent <a href="https://getbootstrap.com/docs/4.0/migration/">migration documentation</a>. Aside
         from that mix-up, it was fairly smooth sailing with
         Bootstrap (at least relative to the rest of my struggles) and I certainly recommend it to
         someone building their own responsive website.
       </p>
-      
       <h2 class="linked-header" id="design">Design</h2>
       <p>
-        The overall structure of the page follows a fairly standard Bootstrap layout: a <a
-          href="https://getbootstrap.com/docs/4.3/components/navbar/">navbar
+        The overall structure of the page follows a fairly standard Bootstrap layout: a <a href="https://getbootstrap.com/docs/4.3/components/navbar/">navbar
       </a> at the top, followed by the content, and a footer at the bottom - with an additional
         sidebar on the content pages for screens with a wide enough
         view. The navbar and sidebar are both fixed - meaning they maintain constant position on the
@@ -206,8 +110,7 @@
         use of a full page background image, which scales to fill the screen regardless of its
         dimensions.
       </p>
-      
-      <h5>Responsiveness</h5>
+      <h3>Responsiveness</h3>
       <p>
         Bootstrap makes a lot of aspects of responsive design straightforward. For example:
       </p>
@@ -231,20 +134,16 @@
         I was surprised to learn that Bootstrap
         does not include a method to adjust font size as the screen dimension changes, however I was
         able to accomplish this feature using the
-        <code>calc()</code> function as presented in this <a
-          href="https://css-tricks.com/snippets/css/fluid-typography/">guide</a> on fluid
+        <code>calc()</code> function as presented in this <a href="https://css-tricks.com/snippets/css/fluid-typography/">guide</a> on fluid
         typography. I
         opted for a minimum font size of 16px that stretches all the way up to 24px for larger
         displays. These sizes are much larger than I originally
-        anticipated, but were strongly supported in this <a
-          href="https://learnui.design/blog/mobile-desktop-website-font-size-guidelines.html">guide</a>.
-        One gem from the guide: the publishing platform <a
-          href="https://medium.com/">Medium</a> has a default text size of 21px! When text is the
+        anticipated, but were strongly supported in this <a href="https://learnui.design/blog/mobile-desktop-website-font-size-guidelines.html">guide</a>.
+        One gem from the guide: the publishing platform <a href="https://medium.com/">Medium</a> has a default text size of 21px! When text is the
         main feature of a site, making sure it is easy to read is of
         critical importance.
       </p>
-      
-      <h5>Colour</h5>
+      <h3>Colour</h3>
       <p>
         Given that the majority of content on this site is going to be text based posts or
         descriptions of projects, I tried to emphasize readability in my
@@ -254,46 +153,36 @@
         design that doesn't distract or remove any attention from
         the actual content.
       </p>
-      
       <div class="container">
         <figure class="figure">
-          <img alt="Black Home Page" class="img-fluid" src="../images/black_homepage.png">
+          <img alt="Black Home Page" class="img-fluid" src="../images/black_homepage.png" width="1884" height="978" loading="lazy" decoding="async">
           <figcaption class="figure-caption">A previous iteration of the home page.</figcaption>
         </figure>
       </div>
-      
       <p>
         The final emphasis on readability is a stark contrast to the inverted (white text on black
         background) initial design I selected. There are many things I like about inverted designs:
         they stand out and can look super slick if done well.
         I especially liked the aesthetic on the home page of this site. However, in researching best
-        practices for dark design, I found a <a
-          href="https://ianstormtaylor.com/design-tip-never-use-black/">few</a> <a
-          href="https://www.webdesignerdepot.com/2009/08/the-dos-and-donts-of-dark-web-design/">articles</a>
+        practices for dark design, I found a <a href="https://ianstormtaylor.com/design-tip-never-use-black/">few</a> <a href="https://www.webdesignerdepot.com/2009/08/the-dos-and-donts-of-dark-web-design/">articles</a>
         that talked me down from a dark design, to
         something more traditional, and I think the decision improved the final product.
       </p>
-      
-      
-      <h5>Icons</h5>
+      <h3>Icons</h3>
       <p>
         Most companies make it very easy to use their logos to link to their websites. I found brand
         resource pages for the three external links
         in my
-        navigation bar (<a href="https://github.com/logos">GitHub</a>, <a
-          href="https://about.twitter.com/en_us/company/brand-resources.html">Twitter</a>,
+        navigation bar (<a href="https://github.com/logos">GitHub</a>, Twitter,
         and <a href="https://brand.linkedin.com/visual-identity/logo">LinkedIn</a>) where I could
         download the logos with transparent backgrounds. Additional
-        icons (like on the project boxes on the homepage) were obtained from <a
-          href="https://icons8.com/">Icons8</a> - a great library of icons that even
+        icons (like on the project boxes on the homepage) were obtained from <a href="https://icons8.com/">Icons8</a> - a great library of icons that even
         lets you edit the colors and backgrounds for many of them.
       </p>
-      
       <h2 class="linked-header" id="lessons">Lessons</h2>
-      <h5>Chrome's Inspect Tool</h5>
+      <h3>Chrome's Inspect Tool</h3>
       <p>
-        Google Chrome's <a
-          href="https://developers.google.com/web/tools/chrome-devtools/">DevTools</a> are a set of
+        Google Chrome's <a href="https://developers.google.com/web/tools/chrome-devtools/">DevTools</a> are a set of
         tools built into Chrome (other browsers have
         similar toolsets). I knew about DevTools before I started this project but I did not know
         how powerful they could be. Some highlights include:
@@ -313,8 +202,7 @@
         first, I have drastically increased my skills in using
         the tools and tracking down errors throughout the process.
       </p>
-      
-      <h5>Styles Ordering</h5>
+      <h3>Styles Ordering</h3>
       <p>
         At the start of this project, I naively put no thought into the ordering of style elements
         (including placing the reference to Bootstrap's stylesheet
@@ -323,8 +211,7 @@
         that the ordering of styles is crucial, most simply because if multiple styles conflict,
         priority is given to the last style applied.
       </p>
-      
-      <h5>The Important Keyword</h5>
+      <h3>The Important Keyword</h3>
       <p>
         At one stage, I could not figure out how to override a particular Bootstrap style with my
         own custom styling. After a quick search, I came across the
@@ -340,8 +227,7 @@
         resulted in a deeper understanding of the codebase and
         facilitated easier future changes.
       </p>
-      
-      <h5>Media Queries</h5>
+      <h3>Media Queries</h3>
       <p>
         CSS <code>@media</code> queries return information about the device accessing your website
         and thus allow the content to be altered depending on factors including
@@ -351,8 +237,7 @@
         determine the orientation of the court on the homepage and whether to display the
         sidebar.
       </p>
-      
-      <h5>Sidebar Links</h5>
+      <h3>Sidebar Links</h3>
       <p>
         Linking to a section (in my case a header) on a page is fairly straightforward through the
         use of an <code>id</code>. However, the links move the
@@ -373,18 +258,12 @@
   }
         </code>
       </pre>
-      
-      <h5>Different Browsers and Operating Systems</h5>
+      <h3>Different Browsers and Operating Systems</h3>
       <p>
         Different browsers can display the same website differently, which is why I was sure to test
-        my site with several common browsers. I installed <a
-          href="https://www.google.com/chrome/">Chrome</a>, <a
-          href="https://www.mozilla.org/en-US/firefox/new/">Firefox</a>, and <a
-          href="https://www.opera.com/">Opera</a> locally on the Linux machine I used during
-        development. I was able to test <a
-          href="https://www.microsoft.com/en-us/windows/microsoft-edge">Edge</a> on the same machine
-        by using the free Edge testing offer from <a
-          href="https://www.browserstack.com/test-on-microsoft-edge-browser">BrowserStack</a>.
+        my site with several common browsers. I installed <a href="https://www.google.com/chrome/">Chrome</a>, <a href="https://www.mozilla.org/en-US/firefox/new/">Firefox</a>, and <a href="https://www.opera.com/">Opera</a> locally on the Linux machine I used during
+        development. I was able to test <a href="https://www.microsoft.com/en-us/windows/microsoft-edge">Edge</a> on the same machine
+        by using the free Edge testing offer from <a href="https://www.browserstack.com/test-on-microsoft-edge-browser">BrowserStack</a>.
       </p>
       <p>
         While I knew before I began this project that it would be important to test the results
@@ -395,8 +274,7 @@
         viewed on a Mac. Typically, you need either access to
         copies of each operating system you want to test or a willingness to pay for a service (like
         BrowserStack mentioned above) that can generate virtual
-        environments of browser and operating system combinations. However, I discovered the free <a
-          href="http://browsershots.org/">Browser Shots</a> site,
+        environments of browser and operating system combinations. However, I discovered the free <a href="http://browsershots.org/">Browser Shots</a> site,
         which is able to capture screenshots of a site from a variety of browsers and operating
         systems. While the service has its restrictions (no ability
         to live test, slow generation of screen shots, limited number of tests per day) it can be a
@@ -409,7 +287,6 @@
         slipped through the cracks. So if you notice anything that you think might look a little off
         with this site, be sure to let me know!
       </p>
-      
       <h2 class="linked-header" id="conclusion">Conclusion</h2>
       <p>
         Reflecting on my two stated goals from the introduction, I have no doubt that I vastly
@@ -445,28 +322,16 @@
         to me! You can find my contact information in the footer
         at the bottom of the page.
       </p>
-    </div>
-  </div>
-</div>
-
-<footer class="footer small-font">
-  <div class="row">
-    <div class="col-sm-12 text-center">
-      <p class="no-margin">Contact</p>
-      <ul class="list-unstyled no-margin">
-        <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-        <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a>
-        </li>
-        <li><a aria-controls="showEmail" aria-expanded="false" data-toggle="collapse" href="#showEmail"
-               role="button">Email</a></li>
-      </ul>
-      <div class="collapse" id="showEmail">
-        matthew[DOT]vbommel[AT]gmail[DOT]com
-      </div>
-    </div>
-  
-  </div>
-</footer>
-
+    </article>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
 </body>
 </html>

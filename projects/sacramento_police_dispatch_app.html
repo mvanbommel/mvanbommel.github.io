@@ -1,124 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-  ga('create', 'UA-101862602-1', 'auto');
-  ga('send', 'pageview');
-
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>Sacramento Dispatch Response Time App</title>
-  <meta name="Description"
-        content="Webapp to visualize and gain insight into the Sacramento Police Dispatch Data open data source.">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles/styles.css">
+  <title>Sacramento Police Dispatch Data App | Matthew van Bommel</title>
+  <meta name="description" content="How Matthew van Bommel built an interactive map of Sacramento police dispatch data using R, Shiny, and Leaflet.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/projects/sacramento_police_dispatch_app.html">
+  <link rel="preload" href="/fonts/lora-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
-<body class="below-navbar">
-<!-- jQuery CDN -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-<!-- jQuery local fallback -->
-<script>window.jQuery || document.write('<script src="../jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-<!-- Bootstrap JS CDN -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-<!-- Bootstrap JS local fallback -->
-<script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="../bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-<!-- Bootstrap CSS local fallback -->
-<div id="bootstrapCssTest" class="hidden"></div>
-<script>
-  $(function() {
-    if ($('#bootstrapCssTest').is(':visible')) {
-      $("head").prepend('<link rel="stylesheet" href="../bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-    }
-  });
-</script>
-
-<!--Navbar-->
-<nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-  <!--Home Button-->
-  <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-  <!--Hamburger Menu-->
-  <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse" data-target="#myNavbar">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  
-  <div class="dropdown dropdown-center navbar-center">
-    <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link"
-       data-toggle="dropdown" aria-haspopup="true"
-       aria-expanded="false">
-      More
-    </a>
-    <div class="dropdown-menu navbar-center dropdown-menu-center"
-         aria-labelledby="dropdown-menu-link">
-      <a class="dropdown-item" href="/">Home</a>
-      <a class="dropdown-item" href="/projects.html">Projects</a>
-      <!--<a class="dropdown-item" href="/#posts">Posts</a>-->
-      <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
     </div>
-  </div>
-  
-  <div class="collapse navbar-collapse" id="myNavbar">
-    <!--Navbar Buttons-->
-    <ul class="nav navbar-nav ml-auto">
-      <li class="ml-auto"><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-        <img class="navbar-button" src="../images/GitHub-Mark-Light-64px.png" alt="github">
-      </a></li>
-      <li class="ml-auto"><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-        <img class="navbar-button" src="../images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-      </a></li>
-      <li class="ml-auto"><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-        <img class="navbar-button" src="../images/In-White-54px-R.png" alt="linkedin">
-      </a></li>
-    </ul>
-  </div>
-</nav>
-
-
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-2">
-      <div class="row">
-        <nav class="col-md-2 hide-on-narrow-screen sidebar">
-          <div class="sidebar-sticky">
-            <ul class="nav flex-column">
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#introduction">Introduction</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#design">Design</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#lessons">Lessons</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#conclusion">Conclusion</a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </div>
-    
-    <div class="col-md-9">
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <article class="site-article">
       <h1>Sacramento Police Dispatch Data App</h1>
-      <p>
-        <em>Posted: August 5, 2019</em>
+      <p class="article-date">
+        <em>Published: August 5, 2019</em>
       </p>
-      
+      <details class="article-index"><summary>On this page</summary><ul><li><a href="#introduction">Introduction</a></li><li><a href="#design">Design</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#conclusion">Conclusion</a></li></ul></details>
       <h2 class="linked-header" id="introduction">Introduction</h2>
       <p>
         The goal of this project was to create an interactive application allowing users to gain
-        insight into the <a
-          href="http://data.cityofsacramento.org/datasets/9efe7653009b448f8d177c1da0cc068f_0">Sacramento
+        insight into the <a href="http://data.cityofsacramento.org/datasets/9efe7653009b448f8d177c1da0cc068f_0">Sacramento
         Police Department Dispatch Data</a> available on the
         City of Sacramento <a href="http://data.cityofsacramento.org/">Open Data Portal</a>. While
         it is fantastic that the city makes the data publicly
@@ -127,23 +46,17 @@
         can bridge the gap between the data and the user.
       </p>
       <p>
-        The app was created using the <a href="https://shiny.rstudio.com/">Shiny</a> package in <a
-          href="https://www.r-project.org/">R</a>. The map makes
+        The app was created using the <a href="https://shiny.rstudio.com/">Shiny</a> package in <a href="https://www.r-project.org/">R</a>. The map makes
         use of the <a href="https://rstudio.github.io/leaflet/">Leaflet</a> package. The data is
-        pulled via an <a href="https://developers.arcgis.com/rest/">ArcGIS REST API</a> using a <a
-          href="https://github.com/mvanbommel/esri2sf">fork</a> of
+        pulled via an <a href="https://developers.arcgis.com/rest/">ArcGIS REST API</a> using a <a href="https://github.com/mvanbommel/esri2sf">fork</a> of
         the <a href="https://github.com/yonghah/esri2sf">esri2sf</a> package.
       </p>
       <p>
-        The code for the project is available on <a
-          href="https://github.com/mvanbommel/SacCrimeData">GitHub</a>.
+        The code for the project is available on <a href="https://github.com/mvanbommel/SacCrimeData">GitHub</a>.
       </p>
       <p>
-        The app is currently live and can be viewed at <a
-          href="https://mvanbommel.shinyapps.io/SacCrimeData/">mvanbommel.shinyapps.io/SacCrimeData</a>
+        The app is currently live and can be viewed at <a href="https://mvanbommel.shinyapps.io/SacCrimeData/">mvanbommel.shinyapps.io/SacCrimeData</a>
       </p>
-      
-      
       <h2 class="linked-header" id="design">Design</h2>
       <p>
         The basic design makes use of the <a href="https://rstudio.github.io/shinydashboard/">shinydashboard</a>
@@ -158,9 +71,8 @@
         Shiny uses <a href="https://getbootstrap.com/">Bootstrap</a> to present a responsive design,
         allowing the app to look good on a variety of screen sizes.
       </p>
-      
       <h2 class="linked-header" id="lessons">Lessons</h2>
-      <h5>Open Data Difficulties</h5>
+      <h3>Open Data Difficulties</h3>
       <p>
         Working with the open data set caused several difficulties throughout the process. First,
         there is little documentation that I could find, leaving me
@@ -185,15 +97,12 @@
         it forced me to add a backup option - a saved data set that could be accessed at times the
         API stopped functioning.
       </p>
-      
-      <h5>Customizing Leaflet</h5>
+      <h3>Customizing Leaflet</h3>
       <p>
         <a href="https://leafletjs.com/">Leaflet</a> is an open-source JavaScript library for
-        creating interactive and highly customizable maps. The <a
-          href="https://rstudio.github.io/leaflet/">Leaflet R package</a> does an excellent job at
+        creating interactive and highly customizable maps. The <a href="https://rstudio.github.io/leaflet/">Leaflet R package</a> does an excellent job at
         bringing many of the features of Leaflet into the R
-        environment (especially when combined with the <a
-          href="https://bhaskarvk.github.io/leaflet.extras/">leaflet.extras</a> package), but of
+        environment (especially when combined with the <a href="https://bhaskarvk.github.io/leaflet.extras/">leaflet.extras</a> package), but of
         course it will
         have its limitations. One such limitation I encountered was using the draw toolbar, without
         treating the drawings as layers. Treating the drawings as
@@ -204,15 +113,13 @@
       </p>
       <div class="container">
         <figure class="figure">
-          <img src="../images/leaflet_disabled_delete.png" class="img-fluid"
-               alt="Disabled Leaflet Delete Button">
+          <img src="../images/leaflet_disabled_delete.png" class="img-fluid" alt="Disabled Leaflet Delete Button" width="148" height="194" loading="lazy" decoding="async">
           <figcaption class="figure-caption">The disabled Leaflet delete button</figcaption>
         </figure>
       </div>
       <p>
         To get around this limitation, I had to hijack the button's functionality using JavaScript.
-        Specifically, I use the jQuery <a
-          href=https://api.jquery.com/replaceWith/"><code>replaceWith()</code></a> method to replace
+        Specifically, I use the jQuery <a href='https://api.jquery.com/replaceWith/"'><code>replaceWith()</code></a> method to replace
         the Leaflet button with my own custom button. The exact
         function I used was:
       </p>
@@ -223,12 +130,10 @@
     }
   }</code></pre>
       <p>
-        I then used custom CSS to style the button and made use of Shiny's ability to <a
-          href="https://shiny.rstudio.com/articles/communicating-with-js.html">communicate via
+        I then used custom CSS to style the button and made use of Shiny's ability to <a href="https://shiny.rstudio.com/articles/communicating-with-js.html">communicate via
         JavaScript</a> to create a new input value and change its
         value whenever the button is pressed, using the JavaScript functions:
       </p>
-      
       <pre><code>  $( document ).on("shiny:sessioninitialized", function(event) {
     Shiny.setInputValue("clear_rectangle", "FALSE");
   });
@@ -242,37 +147,29 @@
     // Set input variable to NULL
     Shiny.setInputValue(variableName, null);
   });</code></pre>
-      
       <p>
         Along with the Shiny code:
       </p>
-      
-      
       <pre><code>  observeEvent(input$clear_rectangle, {
     if (input$clear_rectangle == 'TRUE') {
       session$sendCustomMessage(type = "resetInput", message = "clear_rectangle")
     }
   })</code></pre>
-      
       <p>
         which invokes the CustomMessageHandler defined above. The result of all this code, is a
         customized, enabled delete button in the draw toolbar:
       </p>
       <div class="container">
         <figure class="figure">
-          <img src="../images/leaflet_enabled_delete.png" class="img-fluid"
-               alt="Custom Enabled Leaflet Delete Button">
+          <img src="../images/leaflet_enabled_delete.png" class="img-fluid" alt="Custom Enabled Leaflet Delete Button" width="129" height="210" loading="lazy" decoding="async">
           <figcaption class="figure-caption">The custom enabled Leaflet delete button</figcaption>
         </figure>
       </div>
-      
-      
-      <h5>Querying the API</h5>
+      <h3>Querying the API</h3>
       <p>
         All data in the app (with the exception of the backup in case the API is down) is queried
         from an ArcGIS REST API. Constructing the queries was a
-        learning process and while there is some <a
-          href="https://developers.arcgis.com/rest/services-reference/query-feature-service-.htm">documentation</a>,
+        learning process and while there is some <a href="https://developers.arcgis.com/rest/services-reference/query-feature-service-.htm">documentation</a>,
         much of the process involved trial and error. Since the inputs and filters are interactive,
         I also had to programmatically construct the queries,
         based on the user selected values.
@@ -288,13 +185,10 @@
         a query with a limit of 100 and an offset of 100. Since
         the API limits the number of results returned to 1000, these additional
         parameters add control over exactly which results are
-        returned. The edited package is available for download on <a
-          href="https://github.com/mvanbommel/esri2sf">GitHub</a> or can be installed in R using the
-        command: <code>install_github(repo = "mvanbommel/esri2sf")</code> from the <a
-          href="https://cran.r-project.org/web/packages/remotes//">remotes
+        returned. The edited package is available for download on <a href="https://github.com/mvanbommel/esri2sf">GitHub</a> or can be installed in R using the
+        command: <code>install_github(repo = "mvanbommel/esri2sf")</code> from the <a href="https://cran.r-project.org/web/packages/remotes//">remotes
       </a> package.
       </p>
-      
       <h2 class="linked-header" id="conclusion">Conclusion</h2>
       <p>
         The app took much longer to develop than I originally anticipated. I began with overly
@@ -310,36 +204,21 @@
         Overall, I am quite pleased with the end product. I believe the app is elegant and
         functional, and greatly improves the accessibility and
         interactivity of the data presented. If you have not taken a look yet, be sure to go play
-        around with the <a
-          href="https://mvanbommel.shinyapps.io/SacCrimeData/">live app</a> or to download the <a
-          href="https://github.com/mvanbommel/SacCrimeData">source
+        around with the <a href="https://mvanbommel.shinyapps.io/SacCrimeData/">live app</a> or to download the <a href="https://github.com/mvanbommel/SacCrimeData">source
         code</a>. If you arrive at any interesting insights or conclusions from the data, be sure to
         share them with me! And also feel free to reach out with any
         feedback you have to help improve the app even further.
       </p>
-    
-    </div>
-  </div>
-</div>
-
-<footer class="footer small-font">
-  <div class="row">
-    <div class="col-sm-12 text-center">
-      <p class="no-margin">Contact</p>
-      <ul class="list-unstyled no-margin">
-        <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-        <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a>
-        </li>
-        <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false"
-               aria-controls="showEmail">Email</a></li>
-      </ul>
-      <div class="collapse" id="showEmail">
-        matthew[DOT]vbommel[AT]gmail[DOT]com
-      </div>
-    </div>
-  
-  </div>
-</footer>
-
+    </article>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
 </body>
 </html>

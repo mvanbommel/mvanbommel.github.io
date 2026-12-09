@@ -1,115 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F2G6EC2ZFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-F2G6EC2ZFM');
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>Matthew van Bommel</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles/styles.css">
+  <title>Projects | Matthew van Bommel</title>
+  <meta name="description" content="Past research, projects, and experiments by Matthew van Bommel.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/projects.html">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
 <body>
-  <!-- jQuery CDN -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-  <!-- jQuery local fallback -->
-  <script>window.jQuery || document.write('<script src="jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-  <!-- Bootstrap JS CDN -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  <!-- Bootstrap JS local fallback -->
-  <script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-  <!-- Bootstrap CSS local fallback -->
-  <div id="bootstrapCssTest" class="hidden"></div>
-  <script>
-    $(function() {
-      if ($('#bootstrapCssTest').is(':visible')) {
-        $("head").prepend('<link rel="stylesheet" href="bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-      }
-    });
-  </script>
-  
-  <!--Navbar-->
-  <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-    <!--Home Button-->
-    <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-    <!--Hamburger Menu-->
-    <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse" data-target="#myNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="dropdown dropdown-center navbar-center">
-      <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link" data-toggle="dropdown" aria-haspopup="true"
-         aria-expanded="false">
-        More
-      </a>
-      <div class="dropdown-menu navbar-center dropdown-menu-center" aria-labelledby="dropdown-menu-link">
-        <a class="dropdown-item" href="/">Home</a>
-        <a class="dropdown-item" href="/projects.html">Projects</a>
-        <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
-      </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html" aria-current="page">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
     </div>
-    
-    <div class="collapse navbar-collapse" id="myNavbar">
-      <!--Navbar Buttons-->
-      <ul class="nav navbar-nav ml-auto">
-        <li class = 'ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/GitHub-Mark-Light-64px.png" alt="github">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/In-White-54px-R.png" alt="linkedin">
-        </a></li>
-      </ul>
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <div class="page-intro">
+      <h1>Projects</h1>
+      <p>A collection of past projects, research, and experiments.</p>
     </div>
-  </nav>
-
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-lg-12 below-navbar">
-        <h3>Projects</h3>
-        <ul >
-          <li><a href="https://mvanbommel.shinyapps.io/SacOpenData/" target="_blank">Sacramento Open Data Template App</a> (<a href="https://github.com/mvanbommel/SacOpenData" target="_blank">Code</a>)</li>
-          <li><a href="https://mvanbommel.shinyapps.io/SacCrimeData/" target="_blank">Sacramento Police Dispatch Data App</a> (<a href="projects/sacramento_police_dispatch_app.html">Overview</a>, <a href="https://github.com/mvanbommel/SacCrimeData" target="_blank">Code</a>)</li>
-          <li><a href="games/hi_lo_faceoff.html">Hi-Lo Faceoff Card Game</a> (<a href="https://github.com/mvanbommel/hi_lo_faceoff" target="_blank">Code</a>)</li>
-          <li>NBA Scorekeeper Bias (<a href="projects/nba_scorekeeper_bias.html">Overview</a>, <a href="projects/nba_scorekeeper_bias.html#publications">Publications</a>, <a href="projects/nba_scorekeeper_bias.html#media">Media Coverage</a>, <a href="https://github.com/mvanbommel/nba_scorekeeper_bias" target="_blank">Code</a>)</li>
-          <li>NCAA Scorekeeper and Referee Bias (<a href="https://content.iospress.com/articles/journal-of-sports-analytics/jsa200450" target="_blank">Publication</a>)</li>
-          <li>Creating This Website (<a href="projects/personal_website.html">Overview</a>, <a href="https://github.com/mvanbommel/mvanbommel.github.io" target="_blank">Code</a>)</li>
-        </ul>
-      </div>
-    </div>  
-  </div>
-
-
-  <footer class="footer small-font">
-    <div class="row">
-      <div class="col-sm-12 text-center">
-        <p class="no-margin">Contact</p>
-        <ul class="list-unstyled no-margin">
-          <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-          <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false" aria-controls="showEmail">Email</a></li>
-        </ul>
-        <div class="collapse" id="showEmail">
-            matthew[DOT]vbommel[AT]gmail[DOT]com
+    <ul class="entry-list">
+      <li>
+        <a href="https://content.iospress.com/articles/journal-of-sports-analytics/jsa200450">NCAA Scorekeeper and Referee Bias</a>
+        <time class="entry-date" datetime="2021-03-05">March 5, 2021</time>
+      </li>
+      <li>
+        <div>
+          <a href="https://mvanbommel.shinyapps.io/SacOpenData/" aria-describedby="open-data-type">Sacramento Open Data Template App</a>
+          <span class="entry-note" id="open-data-type">(App)</span>
         </div>
-      </div>
-
-    </div>
+        <time class="entry-date" datetime="2020-09-07">September 7, 2020</time>
+        <div class="entry-links" aria-label="Sacramento Open Data Template App links">
+          <a href="https://github.com/mvanbommel/SacOpenData">Code</a>
+        </div>
+      </li>
+      <li>
+        <a href="/games/hi_lo_faceoff.html">Hi-Lo Faceoff Card Game</a>
+        <time class="entry-date" datetime="2020-05-04">May 4, 2020</time>
+        <div class="entry-links" aria-label="Hi-Lo Faceoff Card Game links">
+          <a href="https://github.com/mvanbommel/hi_lo_faceoff">Code</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <a href="/projects/sacramento_police_dispatch_app.html" aria-describedby="dispatch-type">Sacramento Police Dispatch Data App</a>
+          <span class="entry-note" id="dispatch-type">(Write-up)</span>
+        </div>
+        <time class="entry-date" datetime="2019-08-05">August 5, 2019</time>
+        <div class="entry-links" aria-label="Sacramento Police Dispatch Data App links">
+          <a href="https://mvanbommel.shinyapps.io/SacCrimeData/">App</a>
+          <a href="https://github.com/mvanbommel/SacCrimeData">Code</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <a href="/projects/personal_website.html" aria-describedby="site-type">Creating This Website</a>
+          <span class="entry-note" id="site-type">(Write-up)</span>
+        </div>
+        <time class="entry-date" datetime="2019-04-21">April 21, 2019</time>
+        <div class="entry-links" aria-label="Creating This Website links">
+          <a href="https://github.com/mvanbommel/mvanbommel.github.io">Code</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <a href="/projects/nba_scorekeeper_bias.html" aria-describedby="nba-bias-type">NBA Scorekeeper Bias</a>
+          <span class="entry-note" id="nba-bias-type">(Write-up)</span>
+        </div>
+        <time class="entry-date" datetime="2019-03-09">March 9, 2019</time>
+        <div class="entry-links" aria-label="NBA Scorekeeper Bias links">
+          <a href="/projects/nba_scorekeeper_bias.html#publications">Publications</a>
+          <a href="/projects/nba_scorekeeper_bias.html#media">Media Coverage</a>
+          <a href="https://github.com/mvanbommel/nba_scorekeeper_bias">Code</a>
+        </div>
+      </li>
+    </ul>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
   </footer>
-
 </body>
 </html>

@@ -1,133 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F2G6EC2ZFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-F2G6EC2ZFM');
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>Matthew van Bommel</title>
-  <meta name="Description"
-        content="Homepage of Matthew van Bommel, Senior Machine Learning Engineer, Sports Analytics.">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles/styles.css">
+  <title>Matthew van Bommel</title>
+  <meta name="description" content="Matthew van Bommel, machine learning engineer and former basketball analyst. Work, research, and life.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
 <body>
-  <!-- jQuery CDN -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-  <!-- jQuery local fallback -->
-  <script>window.jQuery || document.write('<script src="jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-  <!-- Bootstrap JS CDN -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  <!-- Bootstrap JS local fallback -->
-  <script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-  <!-- Bootstrap CSS local fallback -->
-  <div id="bootstrapCssTest" class="hidden"></div>
-  <script>
-    $(function() {
-      if ($('#bootstrapCssTest').is(':visible')) {
-        $("head").prepend('<link rel="stylesheet" href="bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-      }
-    });
-  </script>
-  
-  <!--Navbar-->
-  <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-    <!--Home Button-->
-    <a class="navbar-brand navbar-brand-custom" href="#">MvB</a>
-    <!--Hamburger Menu-->
-    <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse"
-            data-target="#myNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="dropdown dropdown-center navbar-center">
-      <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link" data-toggle="dropdown" aria-haspopup="true"
-         aria-expanded="false">
-        More
-      </a>
-      <div class="dropdown-menu navbar-center dropdown-menu-center" aria-labelledby="dropdown-menu-link">
-        <a class="dropdown-item" href="/">Home</a>
-        <a class="dropdown-item" href="projects.html">Projects</a>
-        <a class="dropdown-item" href="media_coverage.html">Media Coverage</a>
-      </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
     </div>
-    
-    <div class="collapse navbar-collapse" id="myNavbar">
-      <!--Navbar Buttons-->
-      <ul class="nav navbar-nav ml-auto">
-        <li class = 'ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/GitHub-Mark-Light-64px.png" alt="github">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="images/In-White-54px-R.png" alt="linkedin">
-        </a></li>
-      </ul>
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <div class="bio">
+      <div class="page-intro">
+        <h1>Hi! I'm Matthew van Bommel</h1>
+        <p>Most people call me Matt. I'm a developer based in Nova Scotia, Canada.</p>
+      </div>
+      <section class="bio-section" aria-labelledby="work">
+        <h2 id="work">Work</h2>
+        <p>Currently, I am a Senior Machine Learning Engineer with Teamworks, The Operating System For Sports, via its acquisition of Zelus Analytics. Previously, I was a Senior Analyst in the Sacramento Kings Basketball Analytics department.</p>
+      </section>
+      <section class="bio-section" aria-labelledby="research">
+        <h2 id="research">Research</h2>
+        <p>I am best known for my work in examining scorekeeper biases, which resulted in a <a href="https://www.matthewvanbommel.com/files/van_exel_effect_paper.pdf">research paper</a> presented at the Sloan Sports Analytics Conference, two published papers (one each for <a href="https://www.matthewvanbommel.com/files/adjusting_for_scorekeeper_bias_in_nba_box_scores.pdf">NBA</a> and <a href="https://www.matthewvanbommel.com/files/home_sweet_home_quantifying_home_court_advantages_for_ncaa_basketball_statistics.pdf">NCAA</a>), and media coverage including <a href="https://www.tsn.ca/nba/study-suggests-nba-scorekeeper-bias-impacts-box-scores-1.746947">The Canadian Press</a>, <a href="https://www.vice.com/en/article/9apqpy/remembering-hakeem-olajuwons-phantom-quadruple-double-and-the-mystery-of-nba-stat-cookin">VICE Sports</a>, <a href="https://www.thescore.com/nba/news/1579090">theScore</a>, and <a href="https://www.espn.com/chalk/story/_/id/19752031/future-sports-betting-fake-news-manipulated-data-future-betting-fraud">ESPN</a>.</p>
+      </section>
+      <section class="bio-section" aria-labelledby="life">
+        <h2 id="life">Life</h2>
+        <p>Outside of work, I organize an Ultimate Frisbee league in my community and enjoy playing other sports including volleyball and curling. I also like to spend my time hiking, reading, and playing board games.</p>
+      </section>
     </div>
-  </nav>
-  
-  <!--Content Container-->
-  <div class="container-fluid">
-
-    <!--About Me-->
-
-    <!--About Me Content Row-->
-    <div class="row just-below-navbar">
-      <div class="col-md-4 no-right-padding" id="about-me"> <!--Remove padding to center image-->
-        <img src="images/matthew_van_bommel_headshot.jpeg" class="bio-image rounded-circle"
-             alt="Picture of Me">
-      </div>
-      <div class="col-md-7"> <!--Remove padding to center image-->
-        <p>
-          Hi! I'm Matthew van Bommel (most people call me Matt). I build tools to make data more accessible and impactful. Currently, I perform this role as a Senior Machine Learning Engineer with <a href="https://zelusanalytics.com/">Zelus Analytics</a>. Previously, I was a Senior Analyst in the <a href="https://www.nba.com/kings/">Sacramento Kings</a> Basketball Analytics department and completed an MSc Statistics at <a href="https://www.sfu.ca/">Simon Fraser University</a>.
-        </p>
-        <p>
-          Publicly, I am best known for my work in examining <a href="projects/nba_scorekeeper_bias.html">scorekeeper biases</a>, which resulted in a <a
-          href="files/van_exel_effect_paper.pdf">research paper</a> presented at the Sloan Sports Analytics Conference, two published papers (one each for <a href="files/adjusting_for_scorekeeper_bias_in_nba_box_scores.pdf">NBA</a> and <a href="files/home_sweet_home_quantifying_home_court_advantages_for_ncaa_basketball_statistics.pdf">NCAA</a>), and <a href="media_coverage.html">media coverage</a> including <a href="https://www.tsn.ca/new-study-suggests-nba-scorekeeper-bias-impacts-box-scores-across-the-league-1.746947">The Canadian Press</a>, <a href="https://www.vice.com/en/article/9apqpy/remembering-hakeem-olajuwons-phantom-quadruple-double-and-the-mystery-of-nba-stat-cookin">VICE Sports</a>, <a href="https://www.thescore.com/nba/news/1579090">theScore</a>, and <a href="https://www.espn.com/chalk/story/_/id/19752031/future-sports-betting-fake-news-manipulated-data-future-betting-fraud">ESPN</a>.
-        </p>
-        <p>
-          My other projects include working with <a href="https://github.com/mvanbommel/SacOpenData">open data sets</a>, creating <a href="https://www.matthewvanbommel.com/games/hi_lo_faceoff">simple games</a>, developing <a href="https://www.matthewvanbommel.com/projects/personal_website">this website</a>, and <a href="projects.html">more</a>. 
-        </p>
-        <p>
-          Outside of work, I enjoy playing sports (basketball, ultimate frisbee, tennis), <a
-          href="https://www.goodreads.com/vanbommel">reading</a>, and <a
-          href="https://www.boardgamegeek.com/collection/user/mvbomm?subtype=boardgame&ff=1">board games</a>. I also like to spend time learning new skills, recently this has included bicycle repair, juggling, and slack lining.
-        </p>
-      </div>
-    </div>
-      
-  </div> <!--Close Content Container-->
-    
-    <footer class="footer small-font">
-      <div class="row">
-        <div class="col-sm-12 text-center">
-          <p class="no-margin">Contact</p>
-          <ul class="list-unstyled no-margin">
-            <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-            <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false" aria-controls="showEmail">Email</a></li>
-          </ul>
-          <div class="collapse" id="showEmail">
-              matthew[DOT]vbommel[AT]gmail[DOT]com
-          </div>
-        </div>
-
-      </div>
-    </footer>
-    
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
 </body>
 </html>

@@ -1,129 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F2G6EC2ZFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-F2G6EC2ZFM');
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>NBA Scorekeeper Bias</title>
-  <meta name="Description"
-        content="NBA scorekeeper bias project resulting in a DMKD article and Sloan paper titled 'Adjusted for Scorekeeper Bias in NBA Box Scores'.">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles/styles.css">
+  <title>NBA Scorekeeper Bias | Matthew van Bommel</title>
+  <meta name="description" content="An overview of Matthew van Bommel’s research on how NBA scorekeepers record assists and blocks, with links to the papers and media coverage.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/projects/nba_scorekeeper_bias.html">
+  <link rel="preload" href="/fonts/lora-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
-<body class="below-navbar">
-  <!-- jQuery CDN -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-  <!-- jQuery local fallback -->
-  <script>window.jQuery || document.write('<script src="../jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-  <!-- Bootstrap JS CDN -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  <!-- Bootstrap JS local fallback -->
-  <script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="../bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-  <!-- Bootstrap CSS local fallback -->
-  <div id="bootstrapCssTest" class="hidden"></div>
-  <script>
-    $(function() {
-      if ($('#bootstrapCssTest').is(':visible')) {
-        $("head").prepend('<link rel="stylesheet" href="../bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-      }
-    });
-  </script>
-  
-  
-  <!--Navbar-->
-  <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-    <!--Home Button-->
-    <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-    <!--Hamburger Menu-->
-    <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse" data-target="#myNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="dropdown dropdown-center navbar-center">
-      <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link" data-toggle="dropdown" aria-haspopup="true"
-         aria-expanded="false">
-        More
-      </a>
-      <div class="dropdown-menu navbar-center dropdown-menu-center" aria-labelledby="dropdown-menu-link">
-        <a class="dropdown-item" href="/">Home</a>
-        <a class="dropdown-item" href="/projects.html">Projects</a>
-        <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
-      </div>
-    </div>
-    
-    <div class="collapse navbar-collapse" id="myNavbar">
-      <!--Navbar Buttons-->
-      <ul class="nav navbar-nav ml-auto">
-        <li class = 'ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/GitHub-Mark-Light-64px.png" alt="github">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/In-White-54px-R.png" alt="linkedin">
-        </a></li>
-      </ul>
-    </div>
-  </nav>
-  
-
-  
- 
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-2">
-      <div class="row">
-        <nav class="col-md-2 hide-on-narrow-screen sidebar">
-          <div class="sidebar-sticky">
-            <ul class="nav flex-column">
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#introduction">Introduction</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#exploration">Exploration</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#contextual_assist_model">Contextual Assist Model</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#results">Results</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#conclusion">Conclusion</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#publications">Publications</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#media">Media Coverage</a>
-              </li>
-            </ul>
-          </div>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
       </nav>
     </div>
-  </div>
-    
-    
-    <div class="col-md-9">
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <article class="site-article">
       <h1>NBA Scorekeeper Bias</h1>
-      <p>
-        <em>Posted: March 9, 2019</em>
+      <p class="article-date">
+        <em>Published: March 9, 2019</em>
       </p>
-      
+      <details class="article-index"><summary>On this page</summary><ul><li><a href="#introduction">Introduction</a></li><li><a href="#exploration">Exploration</a></li><li><a href="#contextual_assist_model">Contextual Assist Model</a></li><li><a href="#results">Results</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#publications">Publications</a></li><li><a href="#media">Media Coverage</a></li></ul></details>
       <h2 class="linked-header" id="introduction">Introduction</h2>
       <p>
         The inspiration for this project was the Deadspin article <a href="https://deadspin.com/the-confessions-of-an-nba-scorekeeper-5345287">The Confessions
@@ -140,7 +50,6 @@
         A portion of the code used in this project is available on <a href="https://github.com/mvanbommel/nba_scorekeeper_bias">GitHub</a>. More detailed
         accounts of this project are linked in the <a href="#publications">Publications Section</a> below.
       </p>
-      
       <h2 class="linked-header" id="exploration">Exploration</h2>
       <p>
         Our initial exploration was focused on assists and blocks: two potentially subjective statistics identified in the Deadspin article. We examined box
@@ -176,14 +85,21 @@
         We estimated a linear model that attempted to quantify the bias and generosity of all 30 NBA scorekeepers, while controlling for the other factors
         discussed above. The model produced the estimated home and away AR and BR for each scorekeeper displayed in the figures below.
       </p>
-      
       <div class="container">
         <div class="row">
           <div class="col-md-6">
-            <img src="../images/2016_model_ar_logo.png" class="img-fluid" alt="My Image">
+            <picture>
+              <source type="image/webp" srcset="../images/2016_model_ar_logo-480.webp 480w, ../images/2016_model_ar_logo-960.webp 960w"
+                      sizes="(max-width: 41rem) calc(100vw - 3rem), (max-width: 50.625rem) calc((100vw - 4rem) / 2), 373px">
+              <img src="../images/2016_model_ar_logo.png" class="img-fluid" alt="Model estimates of assist ratio by NBA team" width="1500" height="1500" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="col-md-6">
-            <img src="../images/2016_model_br_logo.png" class="img-fluid" alt="My Image">
+            <picture>
+              <source type="image/webp" srcset="../images/2016_model_br_logo-480.webp 480w, ../images/2016_model_br_logo-960.webp 960w"
+                      sizes="(max-width: 41rem) calc(100vw - 3rem), (max-width: 50.625rem) calc((100vw - 4rem) / 2), 373px">
+              <img src="../images/2016_model_br_logo.png" class="img-fluid" alt="Model estimates of block ratio by NBA team" width="1500" height="1500" loading="lazy" decoding="async">
+            </picture>
           </div>
         </div>
       </div>
@@ -193,7 +109,6 @@
         values) of 0.279 and 0.228 respectively. Additionally, it was not clear if the scorekeeper bias effect truly measured scorekeeper bias or if it
         measured a team speciﬁc home effect. Thus, there was significant room for improvement in these modelling approaches.
       </p>
-      
       <h2 class="linked-header" id="contextual_assist_model">Contextual Assist Model</h2>
       <p>
         Given that the context surrounding an assist (the pass, time with the ball, defender positioning, etc.) is instrumental to its attribution, we used
@@ -222,7 +137,6 @@
         We also used the identity and the position (PG, SG, SF, PF, or C) of the passer as additional covariates, and included the covariates from the
         previous linear model to estimate a logistic regression model to predict the probability that a potential assist would be recorded as an assist.
       </p>
-      
       <h2 class="linked-header" id="results">Results</h2>
       <p>
         Using our models as classification models for potential assists, the contextual assist logistic regression model has a misclassification rate of only
@@ -241,8 +155,6 @@
         passes being recorded as assists, with an average potential assist being 27.41% more likely to be recorded as an assist for the player with the
         greatest individual coefficient (Nick Collison) to the player with the least (Andre Roberson).
       </p>
-      
-      
       <h2 class="linked-header" id="conclusion">Conclusion</h2>
       <p>
         We discovered evidence of inconsistencies in the recording of assists and blocks across NBA scorekeepers. The greater effect was
@@ -253,29 +165,23 @@
         outcome of any individual game, box score statistics are the baseline measures for player performance. Therefore, understanding the inconsistencies of
         box score statistics can lead to more accurate player valuations.
       </p>
-
       <h2 class="linked-header" id="publications">Publications</h2>
-      <h5>DMKD Article</h5>
+      <h3>DMKD Article</h3>
       <p>
         The final output of this project was the paper <a href="https://link.springer.com/article/10.1007%2Fs10618-017-0497-y"> Adjusting for scorekeeper bias
-      in NBA box scores</a> (<a
-          href="https://link.springer.com/content/pdf/10.1007/s10618-017-0497-y.pdf">PDF</a>) published in the journal Data Mining and Knowledge Discovery as part of a <a href="https://link.springer.com/journal/10618/topicalCollection/AC_8a48e69c8bd06713efbb996a1db86741">special issue on sports analytics</a>.
+      in NBA box scores</a> (<a href="https://link.springer.com/content/pdf/10.1007/s10618-017-0497-y.pdf">PDF</a>) published in the journal Data Mining and Knowledge Discovery as part of a <a href="https://link.springer.com/journal/10618/topicalCollection/AC_8a48e69c8bd06713efbb996a1db86741">special issue on sports analytics</a>.
       </p>
-      
-      <h5>Sloan Paper / Poster</h5>
+      <h3>Sloan Paper / Poster</h3>
       <p>
-        Previous to publication in DMKD, this project was presented at the 2016 MIT Sloan Sports Analytics Conference as a <a
-          href="../files/van_exel_effect_poster.pdf">Research Poster</a> and accompanying <a
-          href="../files/van_exel_effect_paper.pdf">Research Paper</a>.
+        Previous to publication in DMKD, this project was presented at the 2016 MIT Sloan Sports Analytics Conference as a <a href="../files/van_exel_effect_poster.pdf">Research Poster</a> and accompanying <a href="../files/van_exel_effect_paper.pdf">Research Paper</a>.
       </p>
-      
       <h2 class="linked-header" id="media">Media Coverage</h2>
       <p>
         This project caught the attention of several media outlets at the time, and continues to be referenced in articles examining scorekeeper influence on
         statistics. A selection of articles referencing the work is included below:
       </p>
       <ul>
-          <li><a href="https://www.tsn.ca/new-study-suggests-nba-scorekeeper-bias-impacts-box-scores-across-the-league-1.746947">Study Suggests NBA Scorekeeper Bias Impacts Box Scores</a><br>
+          <li><a href="https://www.tsn.ca/nba/study-suggests-nba-scorekeeper-bias-impacts-box-scores-1.746947">Study Suggests NBA Scorekeeper Bias Impacts Box Scores</a><br>
             (TSN, The Canadian Press)</li>
           <li><a href="https://sports.vice.com/en_us/article/9apqpy/remembering-hakeem-olajuwons-phantom-quadruple-double-and-the-mystery-of-nba-stat-cookin">Remembering Hakeem Olajuwon's Phantom Quadruple-Double, and the Mystery of NBA Stat Cookin'</a><br>
             VICE Sports</li>
@@ -285,30 +191,19 @@
             The Score</li>
           <li><a href="https://www.complex.com/sports/2018/04/how-nba-scorekeepers-track-player-stats">Why NBA Statisticians Have a Way Harder Job Than You Think</a><br>
             Complex</li>
-          <li><a
-          href="https://www.theringer.com/platform/amp/nba/2020/1/21/21074724/nba-home-court-assist-advantage">The NBA's Home-Court Assist Advantage Is No More</a><br>
+          <li><a href="https://www.theringer.com/platform/amp/nba/2020/1/21/21074724/nba-home-court-assist-advantage">The NBA's Home-Court Assist Advantage Is No More</a><br>
               The Ringer</li>
         </ul>
-    </div>
-  </div>
-</div>
-
-<footer class="footer small-font">
-  <div class="row">
-    <div class="col-sm-12 text-center">
-      <p class="no-margin">Contact</p>
-      <ul class="list-unstyled no-margin">
-        <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-        <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false" aria-controls="showEmail">Email</a></li>
-      </ul>
-      <div class="collapse" id="showEmail">
-          matthew[DOT]vbommel[AT]gmail[DOT]com
-      </div>
-    </div>
-
-  </div>
-</footer>
-
+    </article>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
 </body>
 </html>
