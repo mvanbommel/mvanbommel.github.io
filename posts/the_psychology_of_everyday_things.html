@@ -1,125 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F2G6EC2ZFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-F2G6EC2ZFM');
-</script>
-
 <head>
-  <meta charset="UTF-8">
-  <title>The Psychology of Everyday Things</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Bootstrap CSS CDN -->
-  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  <link rel="stylesheet" href="../styles/styles.css">
+  <title>Book Reflections: The Psychology of Everyday Things | Matthew van Bommel</title>
+  <meta name="description" content="Matthew van Bommel’s reflections on The Psychology of Everyday Things and its lessons about designing for how people actually use things.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/posts/the_psychology_of_everyday_things.html">
+  <link rel="preload" href="/fonts/lora-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
 </head>
-
-<body  class="below-navbar">
-  <!-- jQuery CDN -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-  <!-- jQuery local fallback -->
-  <script>window.jQuery || document.write('<script src="../jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-  <!-- Bootstrap JS CDN -->
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  <!-- Bootstrap JS local fallback -->
-  <script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="../bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-  <!-- Bootstrap CSS local fallback -->
-  <div id="bootstrapCssTest" class="hidden"></div>
-  <script>
-    $(function() {
-      if ($('#bootstrapCssTest').is(':visible')) {
-        $("head").prepend('<link rel="stylesheet" href="../bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-      }
-    });
-  </script>
-
-  <!--Navbar-->
-  <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-    <!--Home Button-->
-    <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-    <!--Hamburger Menu-->
-    <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse" data-target="#myNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="dropdown dropdown-center navbar-center">
-      <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link" data-toggle="dropdown" aria-haspopup="true"
-         aria-expanded="false">
-        More
-      </a>
-      <div class="dropdown-menu navbar-center dropdown-menu-center" aria-labelledby="dropdown-menu-link">
-        <a class="dropdown-item" href="/">Home</a>
-        <a class="dropdown-item" href="/projects.html">Projects</a>
-        <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
-      </div>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
     </div>
-
-    <div class="collapse navbar-collapse" id="myNavbar">
-      <!--Navbar Buttons-->
-      <ul class="nav navbar-nav ml-auto">
-        <li class = 'ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/GitHub-Mark-Light-64px.png" alt="github">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-        </a></li>
-        <li class = 'ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-          <img class="navbar-button" src="../images/In-White-54px-R.png" alt="linkedin">
-        </a></li>
-      </ul>
-    </div>
-  </nav>
-
-
-
-
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-2">
-      <div class="row">
-        <nav class="col-md-2 hide-on-narrow-screen sidebar">
-          <div class="sidebar-sticky">
-            <ul class="nav flex-column">
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#overview">Overview</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#key_takeaways">Key Takeaways</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link sidebar-link active" href="#final_thoughts">Final Thoughts</a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </div>
-
-    <div class="col-md-9">
+  </header>
+  <main class="site-main reading-width" id="main-content">
+    <article class="site-article">
       <h1>Book Reflections: The Psychology of Everyday Things</h1>
-      <p>
-        <em>Posted: March 23, 2019</em>
+      <p class="article-date">
+        <em>Published: March 23, 2019</em>
       </p>
-
+      <details class="article-index"><summary>On this page</summary><ul><li><a href="#overview">Overview</a></li><li><a href="#key_takeaways">Key Takeaways</a></li><li><a href="#final_thoughts">Final Thoughts</a></li></ul></details>
       <h2 class="linked-header" id="overview">Overview</h2>
       <p>
         <a href="https://www.goodreads.com/book/show/842.The_Psychology_of_Everyday_Things">The Psychology of Everyday Things</a> by Donald A. Norman
-        discusses design in our world and how to optimize user experiences. Originally published in 1988, later revisions have the title <a
-          href="https://www.goodreads.com/book/show/840.The_Design_of_Everyday_Things">The Design of Everyday Things</a> and have been updated as recently as
+        discusses design in our world and how to optimize user experiences. Originally published in 1988, later revisions have the title <a href="https://www.goodreads.com/book/show/840.The_Design_of_Everyday_Things">The Design of Everyday Things</a> and have been updated as recently as
         2013. Norman is a cognitive scientist and usability engineer and the book presents his thoughts and experiences with design - particularly
         methods for improvement and optimization. While this book mostly focuses on the design of objects in the physical world, I read it from the perspective
         of a designer of digital tools and interfaces and found myself able to take away many of the lessons discussed.
       </p>
-      
       <h2 class="linked-header" id="key_takeaways">Key Takeaways</h2>
-      <h5>Human behaviour is not always rational.</h5>
+      <h3>Human behaviour is not always rational.</h3>
       <p>
         The fact that human behaviour can be irrational should not be a surprise to anyone who has ever done something and not been able to explain why.
         While it is appealing to imagine users behaving
@@ -127,8 +51,7 @@
         will
         act, and thus systems must be designed in light of this lack of predictability. One important technique resulting from this reality is to:
       </p>
-      
-      <h5>Design for error.</h5>
+      <h3>Design for error.</h3>
       <p>
         Since humans do not always behave rationally, they are bound to make mistakes. As such, systems should be designed not only to help minimize the
         likelihood of those mistakes but also to make it easy to recover from them. This latter point hit home with me, both from my experiences as a user
@@ -136,8 +59,7 @@
         addition to affording a user more ease when using a system, it also allows them to discover new techniques or features that may have remained hidden
         had they been hesitant to explore and try new things.
       </p>
-      
-      <h5>Put required knowledge in the world.</h5>
+      <h3>Put required knowledge in the world.</h3>
       <p>
         While it is tempting to plan to "teach" users how to operate a system (especially when you can count your users on one hand), all required
         information should be present in the system itself. If an action requires user memory, it is only a matter of time before a user misremembers or
@@ -145,20 +67,17 @@
         while presenting a tutorial is great for a first time user, it would be aggravating for an experienced user to have to proceed through a tutorial
         each time they wanted to use the system.
       </p>
-      
-      <h5>Make things visible</h5>
+      <h3>Make things visible</h3>
       <p>
         Visibility applies to both options and functions. Rather than hiding features in favour of a more "elegant" design, let users see all the available
         options. Then, when a user makes a decision, make the results of each action obvious.
       </p>
-      
-      <h5>Avoid creeping featurism.</h5>
+      <h3>Avoid creeping featurism.</h3>
       <p>
         It's always tempting to add one new feature or one new element, but eventually those single additions add up to be a bloated system. Knowing when to
         stop, whether stopping is splitting a system into multiple parts or simply avoiding non-essential features, is a key design skill
       </p>
-      
-      <h5>Use natural mappings.</h5>
+      <h3>Use natural mappings.</h3>
       <p>
         While more prevalent in the physical world, natural mappings can also extend to the digital realm. A natural mapping is an intuitive
         relationship between an action and the result (ie. turning the top of a steering wheel right turns a vehicle to the right). The most common natural
@@ -169,7 +88,6 @@
         the
         thought required by the user and to make their experience as seamless as possible.
       </p>
-      
       <h2 class="linked-header" id="final_thoughts">Final Thoughts</h2>
       <p>
         Given its publication date, many of the examples and case studies presented in this book are quite dated. Automatic faucets are
@@ -178,27 +96,16 @@
         experience for everyone. Finally, the main message of the book - "make operation simple for the user" - is more applicable than
         ever given the possibilities presented by the technology of today.
       </p>
-    </div>
-  </div>
-</div>
-
-
-<footer class="footer small-font">
-  <div class="row">
-    <div class="col-sm-12 text-center">
-      <p class="no-margin">Contact</p>
-      <ul class="list-unstyled no-margin">
-        <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-        <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false" aria-controls="showEmail">Email</a></li>
-      </ul>
-      <div class="collapse" id="showEmail">
-          matthew[DOT]vbommel[AT]gmail[DOT]com
-      </div>
-    </div>
-
-  </div>
-</footer>
-
+    </article>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
 </body>
 </html>

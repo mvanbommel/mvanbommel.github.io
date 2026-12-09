@@ -1,104 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-  <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-    ga('create', 'UA-101862602-1', 'auto');
-    ga('send', 'pageview');
-  </script>
-  
-  <head>
-    <meta charset="UTF-8">
-    <title>Hi-Lo Faceoff</title>
-    <meta name="Description"
-          content="A two player card game of guessing, bluffing, and reading your opponent.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- Bootstrap CSS CDN -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="../styles/styles.css">
-
-    <!-- Hi-Lo Faceoff Styles -->
-    <link rel="stylesheet" href="styles/hi_lo_faceoff.css" />
-  </head>
-  
-  <body>
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
-    <!-- jQuery local fallback -->
-    <script>window.jQuery || document.write('<script src="../jquery/jquery-3.5.1.slim.min.js"><\/script>')</script>
-    <!-- Bootstrap JS CDN -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-    <!-- Bootstrap JS local fallback -->
-    <script>if(typeof($.fn.modal) === 'undefined') {document.write('<script src="../bootstrap-4.4.1-dist/js/bootstrap.min.js"><\/script>')}</script>
-    <!-- Bootstrap CSS local fallback -->
-    <div id="bootstrapCssTest" class="hidden"></div>
-    <script>
-      $(function() {
-        if ($('#bootstrapCssTest').is(':visible')) {
-          $("head").prepend('<link rel="stylesheet" href="../bootstrap-4.4.1-dist/css/bootstrap.min.css">');
-        }
-      });
-    </script>
-    
-    
-    <!--Navbar-->
-    <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-custom">
-      <!--Home Button-->
-      <a class="navbar-brand navbar-brand-custom" href="/">MvB</a>
-      <!--Hamburger Menu-->
-      <button type="button" aria-label="Navbar Toggle" class="navbar-toggler" data-toggle="collapse" data-target="#myNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="dropdown dropdown-center navbar-center">
-        <a class="btn btn-sm dropdown-toggle" href="#" role="button" id="dropdown-menu-link" data-toggle="dropdown" aria-haspopup="true"
-           aria-expanded="false">
-          More
-        </a>
-        <div class="dropdown-menu navbar-center dropdown-menu-center" aria-labelledby="dropdown-menu-link">
-          <a class="dropdown-item" href="/">Home</a>
-          <a class="dropdown-item" href="/projects.html">Projects</a>
-            <a class="dropdown-item" href="/media_coverage.html">Media Coverage</a>
-        </div>
-      </div>
-      
-      <div class="collapse navbar-collapse" id="myNavbar">
-        <!--Navbar Buttons-->
-        <ul class="nav navbar-nav ml-auto">
-          <li class = 'ml-auto'><a href="https://github.com/mvanbommel" target="_blank" rel="noreferrer">
-            <img class="navbar-button" src="../images/GitHub-Mark-Light-64px.png" alt="github">
-          </a></li>
-          <li class = 'ml-auto'><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">
-            <img class="navbar-button" src="../images/Twitter_Logo_WhiteOnImage.png" alt="twitter">
-          </a></li>
-          <li class = 'ml-auto'><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">
-            <img class="navbar-button" src="../images/In-White-54px-R.png" alt="linkedin">
-          </a></li>
-        </ul>
-      </div>
-    </nav>
-
-
-
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi-Lo Faceoff | Matthew van Bommel</title>
+  <meta name="description" content="Play Hi-Lo Faceoff, a browser card game about guessing whether a hidden card is higher, lower, or equal to your own.">
+  <link rel="canonical" href="https://www.matthewvanbommel.com/games/hi_lo_faceoff.html">
+  <link rel="stylesheet" href="/games/styles/hi_lo_faceoff.css">
+  <link rel="stylesheet" href="/styles/styles.css">
+  <script src="/scripts/analytics.js" defer></script>
+  <script src="/scripts/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="/" aria-label="MvB, Matthew van Bommel home">MvB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/projects.html">Projects</a>
+        <a href="/media_coverage.html">Media</a>
+      </nav>
+      <nav class="site-social" aria-label="Social links">
+        <a href="https://github.com/mvanbommel" aria-label="GitHub"><img src="/images/GitHub-Mark-Light-64px.png" alt="" width="23" height="23"></a>
+        <a href="https://www.linkedin.com/in/matthewvanbommel/" aria-label="LinkedIn"><img src="/images/In-White-54px-R.png" alt="" width="23" height="23"></a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main game-main" id="main-content" aria-label="Hi-Lo Faceoff">
     <div id="gameArea">
 
       <div id="buttonArea">
         <button id="modalButton">Settings</button>
-        <a href="https://github.com/mvanbommel/hi_lo_faceoff" target="_blank" rel="noreferrer"><button id="codeButton">Code</button></a>
+        <a href="https://github.com/mvanbommel/hi_lo_faceoff" class="game-code">Code</a>
       </div>
 
       <div class="cards">
-        <ul class="center", id="playerTwoHand">
+        <ul class="center" , id="playerTwoHand">
         </ul>
       </div>
 
-      <div class="cards", height>
-        <ul class="center", id="playerTwoPlayed">
+      <div class="cards" , height>
+        <ul class="center" , id="playerTwoPlayed">
         </ul>
       </div>
 
@@ -107,7 +49,7 @@
       </div>
 
       <div class="action">
-        <p class="center" ></p>
+        <p class="center"></p>
         <div id="relationshipButtons">
           <ul class="center">
             <li><button id="higher">Higher</button></li>
@@ -118,19 +60,18 @@
       </div>
 
       <div class="cards">
-        <ul class="center", id="playerOnePlayed">
+        <ul class="center" , id="playerOnePlayed">
         </ul>
       </div>
 
       <div class="cards">
-        <ul class="center", id="playerOneHand">
+        <ul class="center" , id="playerOneHand">
         </ul>
       </div>
 
     </div>
-
     <div id="mask"></div>
-    <div class="center", id="modal">
+    <div class="center" , id="modal">
       <div class="tabBar">
         <button class="active" id="settingsTabButton">Settings</button>
         <button id="instructionsTabButton">Instructions</button>
@@ -167,23 +108,16 @@
 
       </div>     
     </div>
-
-    <footer class="footer small-font">
-      <div class="row">
-        <div class="col-sm-12 text-center">
-          <p class="no-margin">Contact</p>
-          <ul class="list-unstyled no-margin">
-            <li><a href="https://twitter.com/MattvanBommel" target="_blank" rel="noreferrer">Twitter</a></li>
-            <li><a href="https://www.linkedin.com/in/matthewvanbommel/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a data-toggle="collapse" href="#showEmail" role="button" aria-expanded="false" aria-controls="showEmail">Email</a></li>
-          </ul>
-          <div class="collapse" id="showEmail">
-              matthew[DOT]vbommel[AT]gmail[DOT]com
-          </div>
-        </div>
-
-    </footer>
-
-    <script src="scripts/hi_lo_faceoff.js"></script>
-  </body>
+  </main>
+  <footer class="site-footer reading-width" id="contact" tabindex="-1">
+    <p>Contact</p>
+    <a class="footer-github" href="https://github.com/mvanbommel">GitHub</a>
+    <a href="https://www.linkedin.com/in/matthewvanbommel/">LinkedIn</a>
+    <details class="footer-email">
+      <summary>Email</summary>
+      <p class="footer-email-address">matthew[DOT]vbommel[AT]gmail[DOT]com</p>
+    </details>
+  </footer>
+  <script src="/games/scripts/hi_lo_faceoff.js"></script>
+</body>
 </html>
